@@ -1,0 +1,25 @@
+% 网格来源
+Mesh
+  Gmsh, "..\test\Gmsh_demo_02.msh"
+
+% 材料定义 以及 与单元集合的关联关系
+Material_Number, 1
+  Material, "Steel"
+    Elas.Isotr
+      E, 2.1e11
+      nu, 0.23
+    link2elem, "Volume-1"
+%    link2elem, "Volume-2"
+
+% 边界条件
+BCond_Number, 2
+  BCond, "Fix at left"
+    ux, 0.0
+    uy, 0.0
+    uz, 0.0
+    link2node, "Surface-25"
+  BCond, "Deform at right"
+    ux, 0.0
+    uy, 1.0
+    uz, 0.0
+    link2node, "Surface-33"
